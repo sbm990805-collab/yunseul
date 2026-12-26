@@ -112,6 +112,9 @@ public class Main {
         return c.notices.stream().map(n->(Object)Map.of("id",n.id(),"authorId",n.authorId(),"authorName",displayName(c,viewer,n.authorId(),n.authorName()),"body",n.body(),"createdAt",n.createdAt(),"updatedAt",n.updatedAt()==null?"":n.updatedAt(),"updatedBy",noticePersonName(c,viewer,n.updatedById(),n.updatedBy()==null?"":n.updatedBy(),n),"version",noticeVersion(n),"revisions",n.revisions()==null?List.of():n.revisions().stream().map(r->Map.of("body",r.body(),"replacedBy",noticePersonName(c,viewer,r.replacedById(),r.replacedBy(),n),"replacedAt",r.replacedAt(),"urgent",r.urgent())).toList(),"urgent",n.urgent())).toList();
     }
     record ShootingRange(String id, String code, String name) implements Serializable {}
+    static void localizeNewRanges(Calendar calendar, boolean japanese) {
+        if (japanese) calendar.ranges.replaceAll(r -> new ShootingRange(r.id(), r.code(), r.code()+"射撃場"));
+    }
     static List<ShootingRange> defaultRanges() {
         return new ArrayList<>(List.of(new ShootingRange(id(),"A","A 사격장"),new ShootingRange(id(),"B","B 사격장"),new ShootingRange(id(),"C","C 사격장")));
     }
@@ -371,7 +374,7 @@ public class Main {
             if(path.equals("/api/create")) require(password.length()>=8,"관리자 비밀번호는 8자 이상 입력해 주세요.");
             Calendar c; Member member;
             if(path.equals("/api/create")) {
-                c=new Calendar(); c.autoPdfNextSourceMonth=YearMonth.now(ZONE).toString(); c.autoPdfStartedSourceMonth=c.autoPdfNextSourceMonth; c.id=id(); c.name=needed(body,"calendarName",80); ensureInviteCode(c,Instant.now());
+                c=new Calendar(); localizeNewRanges(c,"ja".equals(body.get("language"))); c.autoPdfNextSourceMonth=YearMonth.now(ZONE).toString(); c.autoPdfStartedSourceMonth=c.autoPdfNextSourceMonth; c.id=id(); c.name=needed(body,"calendarName",80); ensureInviteCode(c,Instant.now());
             } else {
                 rotateInviteCodes(); String code=needed(body,"code",64);
                 c=store.calendars.values().stream().filter(calendar->code.equals(calendar.inviteCode)).findFirst().orElse(null);
@@ -668,7 +671,7 @@ public class Main {
         server.createContext("/healthz",x->{if(!x.getRequestMethod().equals("GET")||!x.getRequestURI().getPath().equals("/healthz")){send(x,404,"text/plain",new byte[0]);return;}reply(x,Files.isWritable(DATA)?200:503,Map.of("status",Files.isWritable(DATA)?"ok":"unavailable"));});
         server.createContext("/",x->{try{
             if(x.getRequestURI().getPath().startsWith("/api/")){api(x);return;}
-            String file=switch(x.getRequestURI().getPath()){case "/", "/notices", "/chat"->"index.html";case "/app.js"->"app.js";case "/dates.js"->"dates.js";case "/chat.js"->"chat.js";case "/features.js"->"features.js";case "/clock.js"->"clock.js";case "/operations.js"->"operations.js";case "/planning.js"->"planning.js";case "/style.css"->"style.css";case "/theme.css"->"theme.css";case "/fonts/PretendardVariable.woff2"->"fonts/PretendardVariable.woff2";default->null;};
+            String file=switch(x.getRequestURI().getPath()){case "/", "/notices", "/chat"->"index.html";case "/i18n.js"->"i18n.js";case "/app.js"->"app.js";case "/dates.js"->"dates.js";case "/chat.js"->"chat.js";case "/features.js"->"features.js";case "/clock.js"->"clock.js";case "/operations.js"->"operations.js";case "/planning.js"->"planning.js";case "/style.css"->"style.css";case "/theme.css"->"theme.css";case "/fonts/PretendardVariable.woff2"->"fonts/PretendardVariable.woff2";default->null;};
             if(file==null){send(x,404,"text/plain",new byte[0]);return;}
             send(x,200,file.endsWith(".woff2")?"font/woff2":file.endsWith(".js")?"text/javascript; charset=utf-8":file.endsWith(".css")?"text/css; charset=utf-8":"text/html; charset=utf-8",Files.readAllBytes(Path.of("public",file)));
         }catch(java.time.DateTimeException e){reply(x,400,Map.of("error","날짜와 시간을 확인해 주세요."));}catch(IllegalArgumentException e){reply(x,400,Map.of("error",e.getMessage()==null?"입력값을 확인해 주세요.":e.getMessage()));}catch(Exception e){e.printStackTrace();reply(x,500,Map.of("error","처리에 실패했습니다. 서버 로그를 확인해 주세요."));}});

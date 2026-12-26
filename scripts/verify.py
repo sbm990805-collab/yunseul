@@ -40,7 +40,7 @@ def main():
             data=Path(temp)/name;data.mkdir();test_env={**env,'CALENDAR_DATA':str(data)}
             if name=='HostingHttpTest':test_env.update(CALENDAR_ENV='production',CALENDAR_PUBLIC_ORIGIN='https://fixture.invalid')
             run(name,['java','-cp',str(build),name],test_env)
-        for name in ['drafts.test.cjs','client-reliability.test.cjs']:
+        for name in ['drafts.test.cjs','client-reliability.test.cjs','language.test.cjs']:
             run(name,['node',str(ROOT/'tests'/name)],env)
         for source in sorted((ROOT/'public').glob('*.js')):
             run('syntax '+source.name,['node','--check',str(source)],env)
