@@ -37,6 +37,10 @@ public class PlanningTest {
         var export=call("/api/report/excel",demoToken,Map.of("month",YearMonth.now(Main.ZONE).toString()));check(export.status==200);var demoPdf=call("/api/report/pdf",demoToken,Map.of("month",YearMonth.now(Main.ZONE).toString()));check(demoPdf.status==200&&demoPdf.text().startsWith("%PDF-"));check(call("/api/report/saved",demoToken,null).status==403);check(Arrays.equals(snapshot,Files.readAllBytes(Main.DATA.resolve("store.bin"))));
         // Even old handlers that call Main.save() must never persist demo activity.
         check(call("/api/chat/send",demoToken,Map.of("peerId","demo-member","message","sample","clientId","sample1")).status==200);check(Arrays.equals(snapshot,Files.readAllBytes(Main.DATA.resolve("store.bin"))));check(Planning.current.get()==null);
+        Main.Calendar japanese=Planning.newDemo("member",true);
+        check(japanese.name.contains("体験用") && japanese.ranges.getFirst().name().equals("A射撃場"));
+        check(japanese.events.values().stream().allMatch(event->event.title().startsWith("訓練予定")));
+        check(demo.name.startsWith("체험용"));
         Main.Calendar demo2=Planning.newDemo("admin");check(!demo.id.equals(demo2.id)&&demo2.polls.isEmpty());Planning.demos.put(demo.id,new Planning.Demo(demo,Instant.now().minusSeconds(1)));check(call("/api/state",demoToken,null).status==401);
         System.out.println("PASS: date poll validation/vote replacement/withdrawal/expiry/ownership/isolation, private administrator leave boundaries and contact/notification suppression, serialization, disposable demo roles/data isolation/no real saves/expiry");
     }

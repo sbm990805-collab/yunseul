@@ -183,3 +183,17 @@ dialog::backdrop{background:#17243966;backdrop-filter:blur(2px)}
 #member-roster{list-style:none;padding:0;margin:0;max-height:min(var(--member-list-limit,10000px),55vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-y}#member-roster:focus-visible{outline:2px solid #8aa5ca;outline-offset:3px}.member-roster-item{border-bottom:1px solid #e8edf4}.member-roster-item:last-child{border-bottom:0}.member-roster-person{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:6px;background:transparent;padding:10px 5px;text-align:left}.member-roster-person:hover{background:#f4f7fb}.member-roster-avatar{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#edf2f9;color:#4b6382;font-size:14px}.member-roster-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.member-roster-info strong{font-size:13px;overflow-wrap:anywhere}.member-roster-info small{font-size:11px;overflow-wrap:anywhere}.member-roster-status{font-size:11px;white-space:nowrap;color:#8a94a3}.member-roster-status.is-online{color:#397762}.member-roster-empty{padding:24px 10px;color:#7a8799;font-size:13px;text-align:center}#member-scroll-hint{margin:12px 0 0;font-size:11px}
 
 .connection-status{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px;background:#fff4e4;color:#7a5529;font-size:13px;border-bottom:1px solid #ecd7b8}.connection-status button{font-size:12px;padding:6px 12px}button[aria-busy=true]{cursor:progress}
+
+/* 로그인과 일정표에서 같은 언어 선택기를 사용한다. */
+#ui-language{width:auto;flex:none;min-width:86px;height:36px;padding:0 8px;border:1px solid var(--border);border-radius:9px;background:#fff;color:#233852;font-size:14px;cursor:pointer}
+body[data-page=auth] #ui-language,header:has(#account:empty) #ui-language{margin-left:auto}
+html:lang(ja) body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-break:strict;word-break:normal}
+html:lang(ja) :is(button,input,select,textarea){font-family:inherit}
+@media(max-width:1200px){header{height:auto;min-height:72px;flex-wrap:wrap;padding-block:12px}}
+@media(max-width:550px){#ui-language{order:1;min-width:72px;font-size:12px;height:32px}#account{flex-wrap:wrap;max-width:100%}}
+@media(max-width:650px){
+  .demo-banner{gap:8px;padding:14px}
+  .demo-banner span{flex:1 0 100%;line-height:1.6}
+  .demo-banner button{flex:1;white-space:nowrap;padding-inline:6px}
+  html:lang(ja) .workspace-head h1{font-size:clamp(18px,5.8vw,24px);line-height:1.4}
+}

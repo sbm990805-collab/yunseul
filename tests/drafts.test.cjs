@@ -4,7 +4,7 @@ function node(){return {hidden:false,textContent:'',value:'',checked:false,addEv
 const $=key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key);};
 const fields={};for(const key of ['category','phase','unitName','title','startDate','endDate','startTime','endTime','rangeId','location','memo','reason','useTimes'])fields[key]=node();$('#event-form').elements=fields;
 const storage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
-const context=vm.createContext({$,state:{calendarId:'cal',me:{id:'member',admin:false},demo:false},localStorage:storage,sessionStorage:storage,Date,JSON,Array,Object,clearTimeout(){},setTimeout(){},window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,run:f=>f,updateRangeVisibility(){},toast(){},console});
+const context=vm.createContext({tr:s=>s,serverMessage:s=>s,uiLanguage:'ko',uiLocale:'ko-KR',$,state:{calendarId:'cal',me:{id:'member',admin:false},demo:false},localStorage:storage,sessionStorage:storage,Date,JSON,Array,Object,clearTimeout(){},setTimeout(){},window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,run:f=>f,updateRangeVisibility(){},toast(){},console});
 vm.runInContext(fs.readFileSync('public/planning.js','utf8'),context);
 (async()=>{
   vm.runInContext("prepareDraft(null,true);draftDirty=true;",context);fields.title.value='오프라인 초안';fields.category.value='SHOOTING';fields.startDate.value='2026-11-03';fields.endDate.value='2026-11-05';fields.rangeId.value='range-a';vm.runInContext('saveEventDraft()',context);

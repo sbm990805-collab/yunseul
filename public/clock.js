@@ -1,13 +1,13 @@
 // 서버 시간을 기준으로 표시하고, 화면 갱신과 관계없이 매초 진행한다.
 (() => {
   const clock=document.querySelector('#current-clock');
-  const dateFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
+  const dateFormat=new Intl.DateTimeFormat(uiLocale,{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
   const timeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
   let anchor=Date.now(),tick=performance.now(),synced=false;
   function renderClock(){
     const now=new Date(anchor+performance.now()-tick);
     clock.dateTime=now.toISOString();clock.textContent=dateFormat.format(now)+'  '+timeFormat.format(now);
-    clock.title=(synced?'서버 기준 현재 시간':'기기 기준 현재 시간')+' · 한국 표준시 (KST)';
+    clock.title=(synced?tr('서버 기준 현재 시간'):tr('기기 기준 현재 시간'))+tr(' · 한국 표준시 (KST)');
   }
   async function syncClock(){
     const start=performance.now();

@@ -10,11 +10,11 @@
   }
   function enhanceDateInput(input){
     if(input.classList.contains('typed-date'))return;
-    const label=(input.labels?.[0]?.textContent||'날짜').trim();
+    const label=(input.labels?.[0]?.textContent||tr('날짜')).trim();
     const wrapper=document.createElement('span');wrapper.className='date-entry';
     input.before(wrapper);wrapper.append(input);input.type='text';input.inputMode='numeric';input.placeholder='YYYY-MM-DD';input.maxLength=14;input.autocomplete='off';input.spellcheck=false;input.pattern='[0-9]{4}-[0-9]{2}-[0-9]{2}';
     input.classList.add('typed-date');if(!input.hasAttribute('aria-label'))input.setAttribute('aria-label',label);
-    const button=document.createElement('button');button.type='button';button.className='date-picker-button';button.title='달력에서 선택';button.setAttribute('aria-label',label+' 달력에서 선택');
+    const button=document.createElement('button');button.type='button';button.className='date-picker-button';button.title=tr('달력에서 선택');button.setAttribute('aria-label',label+tr(' 달력에서 선택'));
     button.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>';
     const picker=document.createElement('input');picker.type='date';picker.className='native-date-picker';picker.tabIndex=-1;picker.setAttribute('aria-hidden','true');
     // 달력 보조 입력은 제출 대상에서 제외한다. 원래 input만 같은 이름으로 제출한다.
@@ -22,9 +22,9 @@
     function validate(){
       const value=input.value,canonical=normalizedDate(value);
       let error='';
-      if(value&&(!canonical||canonical!==value))error='실제 날짜를 YYYY-MM-DD 형식으로 입력해 주세요. 예: 2026-10-30';
-      if(!error&&value&&input.min&&value<input.min)error=input.min+' 또는 이후 날짜를 입력해 주세요.';
-      if(!error&&value&&input.max&&value>input.max)error=input.max+' 또는 이전 날짜를 입력해 주세요.';
+      if(value&&(!canonical||canonical!==value))error=tr('실제 날짜를 YYYY-MM-DD 형식으로 입력해 주세요. 예: 2026-10-30');
+      if(!error&&value&&input.min&&value<input.min)error=input.min+tr(' 또는 이후 날짜를 입력해 주세요.');
+      if(!error&&value&&input.max&&value>input.max)error=input.max+tr(' 또는 이전 날짜를 입력해 주세요.');
       input.setCustomValidity(error);button.disabled=input.disabled||input.readOnly;
       picker.disabled=button.disabled;picker.min=input.min;picker.max=input.max;
       input.setAttribute('aria-invalid',String(!!error));
