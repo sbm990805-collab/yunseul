@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yunseul（ユンスル）｜日程調整アプリ</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="alternate" hreflang="ko" href="./index.html?lang=ko">
+<link rel="alternate" hreflang="ja" href="./ja.html">
+</head>
+<body>
+<main>
+  <nav aria-label="言語"><a lang="ko" href="./index.html?lang=ko">한국어</a></nav>
+  <header>
+    <div class="eyebrow">Yunseul · 個人開発 · 生成AIを活用</div>
+    <h1>Yunseul（ユンスル）</h1>
+    <p>参加者の希望日を集め、予定の重複や確定後の変更を一つのカレンダーで確認できる日程調整アプリです。</p>
+    <p class="tech">Java 21 · HTML · CSS · JavaScript · Python ReportLab</p>
+  </header>
+  <p class="actions">
+    <a href="https://github.com/sbm990805-collab/yunseul/blob/main/README.ja.md">日本語の使い方・画面ガイド ↗</a>
+    <a href="https://github.com/sbm990805-collab/yunseul">GitHubでソースコードを見る ↗</a>
+  </p>
+  <section>
+    <h2>主な機能</h2>
+    <ul>
+      <li>招待と参加承認、6桁のPINによる本人確認。参加者は最大100人です。</li>
+      <li>希望日の投票、予定の重複表示、お知らせ、チャット、個人用メモ</li>
+      <li>変更履歴の確認、削除した予定の復元、月次報告の確定後に必要な変更承認</li>
+      <li>月次報告のPDF・Excel出力、ZIP形式のバックアップ、通常のデータと分けた2時間の体験モード</li>
+    </ul>
+  </section>
+  <section>
+    <h2>アプリの仕組み</h2>
+    <p>ブラウザーからのリクエストをJavaのHttpServerで受け取り、操作権限とデータのバージョンを確認してから、データをシリアライズしてファイルに保存します。</p>
+    <p class="tech">src/Main.java / Features.java / Operations.java / Planning.java / ExcelReport.java</p>
+  </section>
+  <section>
+    <h2>手元のパソコンで試す</h2>
+    <p>MacにJDK 21とPython 3を用意します。GitHubからソースコードをダウンロードし、プロジェクトのフォルダーで次のコマンドを順に実行します。</p>
+    <pre>./setup-pdf.command
+./run.command</pre>
+    <p>ブラウザーで http://127.0.0.1:8080/ を開きます。アプリ本体の表示言語は韓国語です。</p>
+    <p class="note">この紹介ページは静的なページです。ログインや予定の登録を行うAPIには接続しません。</p>
+  </section>
+  <section>
+    <h2>実装の範囲</h2>
+    <p>Java 21のHttpServerとファイル保存を使用し、Spring Boot、JPA、SQLデータベースは使用していません。実際の軍のシステムとの連携や上級部隊への自動送信は実装していません。100人の同時接続は未検証です。</p>
+  </section>
+  <section>
+    <h2>開発の進め方</h2>
+    <p>必要な機能や優先順位、画面の流れを自分で決め、生成AIに実装や修正を依頼しました。自分で説明・修正できる範囲は技術ごとに区別しています。</p>
+  </section>
+</main>
+</body>
+</html>
